@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b63">
+<meta name="description" content="এমপিও শিক্ষকদের তিন পর্যায়ের বেতন হিসাবের সহায়ক ক্যালকুলেটর">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>এমপিও শিক্ষক-কর্মচারী বেতন ক্যালকুলেটর ২০২৬</title>
+<style>
+:root{--navy:#123b63;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--ink:#172b3d;--muted:#64748b;--green:#087f5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali","SolaimanLipi",sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#102f50,#1769aa);color:#fff;padding:25px 16px}
+.head,main{max-width:900px;margin:auto}.head p{margin:5px 0 0;color:#dcecff}
+h1{font-size:clamp(22px,4vw,31px);margin:0}main{padding:18px 12px 36px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #1536530a}
+h2{font-size:19px;color:var(--navy);margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:14px;font-weight:700;color:#334b60}
+select{width:100%;padding:11px;border:1px solid #cbd6e2;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+.hint{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eff6;color:var(--navy)}
+.result{display:none}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.metric{background:#f2f7fc;border-radius:10px;padding:11px}.metric span{display:block;font-size:12px;color:var(--muted)}
+.metric strong{font-size:19px;color:var(--navy)}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.phase{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fbfdff}
+.phase h3{font-size:14px;margin:0 0 6px;color:var(--blue)}.phase .rate{font-size:12px;color:var(--muted)}
+.phase .money{font-size:23px;font-weight:800;color:var(--navy);margin:5px 0}
+.phase p{font-size:12px;color:#4b6073;margin:4px 0}
+.phase .total{border-top:1px solid var(--line);margin-top:9px;padding-top:8px;font-size:14px;font-weight:800;color:var(--green)}
+.detail-table{width:100%;border-collapse:collapse;font-size:13px}
+.detail-table th,.detail-table td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.detail-table th:first-child,.detail-table td:first-child{text-align:left}
+.detail-table th{background:#f2f7fc;color:var(--navy)}.table-wrap{overflow-x:auto}
+.explain{background:#f2f7fc;border-radius:10px;padding:13px;margin-top:13px;font-size:14px}
+.warn{background:#fff8e8;border:1px solid #f1dfad;border-radius:10px;padding:12px;font-size:13px;color:#6d5316}
+.error{display:none;color:#b42318;font-weight:700;margin-top:10px}a{color:#1769aa}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:650px){.phases{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{padding:14px}}
+@media print{body{background:white}header{background:white;color:#123b63;padding:8px 0}header p{color:#334b60}main{max-width:none}.panel{box-shadow:none}.actions,.no-print{display:none!important}.result{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<h1>এমপিও শিক্ষক বেতন ক্যালকুলেটর — ২০২৬</h1>
+<p>জাতীয় বেতনস্কেল ২০১৫ ও ২০২৬-এর ধাপ ব্যবহার করে তিন পর্যায়ের মূল বেতন হিসাব</p>
+<div style="margin-top:12px;font-size:14px;line-height:1.65"><b>প্রস্তুতকারী: সাইফুল ইসলাম</b><br>প্রভাষক, পরিসংখ্যান<br>শিবালয় সদরউদ্দিন ডিগ্রি কলেজ, মানিকগঞ্জ</div>
+<button id="installApp" class="secondary" hidden style="margin-top:12px">অ্যাপ ইনস্টল করুন</button>
+</div></header>
+<main>
+<section class="panel">
+<h2>১. শিক্ষকের তথ্য নির্বাচন</h2>
+<div class="grid">
+<div class="field"><label for="institution">প্রতিষ্ঠানের ধরন</label><select id="institution"><option>স্কুল</option><option selected>কলেজ</option><option>মাদ্রাসা</option></select></div>
+<div class="field"><label for="oldGrade">বর্তমান গ্রেড — জাতীয় বেতনস্কেল ২০১৫</label><select id="oldGrade"></select></div>
+<div class="field"><label for="oldStep">বর্তমান মূল বেতন / ধাপ (টাকা)</label><select id="oldStep"></select><div class="hint">গ্রেড নির্বাচন করলে ২০১৫ স্কেলের ধাপগুলো স্বয়ংক্রিয়ভাবে আসবে।</div></div>
+<div class="field"><label for="newGrade">নতুন গ্রেড — জাতীয় বেতনস্কেল ২০২৬</label><select id="newGrade"></select><div class="hint">প্রয়োজনে নতুন গ্রেড নির্বাচন করুন।</div></div>
+<div class="field"><label for="newStep">নতুন গ্রেডের সরকারি বেতনধাপ (স্বয়ংক্রিয় তালিকা)</label><select id="newStep" disabled></select><div class="hint">হিসাবের সময় নিয়ম অনুযায়ী ধাপ নির্বাচন হবে।</div></div>
+</div>
+<div class="actions no-print"><button class="primary" id="calculate">বেতন হিসাব করুন</button><button class="secondary" id="reset">রিসেট</button><button class="secondary" onclick="window.print()">প্রিন্ট / PDF</button></div>
+<div class="error" id="error"></div>
+</section>
+<section class="panel result" id="result">
+<h2>২. নতুন স্কেলে বেতন নির্ধারণ</h2>
+<div class="metrics">
+<div class="metric"><span>বর্তমান মূল বেতন (২০১৫)</span><strong id="oldBasic">—</strong></div>
+<div class="metric"><span>নতুন স্কেলে লক্ষ্য বেতন</span><strong id="target">—</strong></div>
+<div class="metric"><span>নতুন স্কেলে নির্বাচিত ধাপ</span><strong id="selected">—</strong></div>
+<div class="metric"><span>নির্বাচনের ধরন</span><strong id="rule">—</strong></div>
+</div><div class="explain" id="explain"></div>
+</section>
+<section class="panel result" id="phasePanel"><h2>৩. তিন পর্যায়ে মাসিক বেতন ও ভাতার হিসাব</h2><div class="phases" id="phases"></div></section>
+<section class="panel result" id="detailPanel">
+<h2>৪. পর্যায়ভিত্তিক বেতন বিবরণ</h2>
+<div class="table-wrap"><table class="detail-table"><thead><tr><th>বিবরণ</th><th>প্রথম পর্যায়</th><th>দ্বিতীয় পর্যায়</th><th>তৃতীয় পর্যায়</th></tr></thead><tbody id="detailRows"></tbody></table></div>
+<div class="explain" id="finalNote"></div>
+</section>
+<section class="panel">
+<h2>হিসাবের নিয়ম ও গুরুত্বপূর্ণ তথ্য</h2>
+<p class="hint">প্রথমে ২০১৫ স্কেলের নির্বাচিত গ্রেডের প্রারম্ভিক ধাপ থেকে বর্তমান মূল বেতনের পার্থক্য বের করা হয়। সেই পার্থক্য ২০২৬ স্কেলের নির্বাচিত গ্রেডের প্রারম্ভিক ধাপে যোগ করে লক্ষ্য বেতন পাওয়া যায়। লক্ষ্য অঙ্কটি ২০২৬ স্কেলের কোনো ধাপের সমান হলে সেই ধাপ, না হলে পরবর্তী উচ্চতর ধাপ নির্বাচন করা হয়।</p>
+<div class="warn"><b>এমপিও সংক্রান্ত সতর্কতা:</b> ২০২৬ সালের সরকারি চাকরি (বেতন ও ভাতাদি) আদেশে সরকারি কর্মচারীদের জন্য তিন পর্যায়ের হার ও বেতন নির্ধারণের নিয়ম রয়েছে। এমপিওভুক্ত শিক্ষক-কর্মচারীদের ক্ষেত্রে পৃথক শিক্ষা মন্ত্রণালয় বা এমপিও নির্দেশনা নিশ্চিত না করে ফলাফলকে চূড়ান্ত প্রাপ্য বেতন মনে করবেন না। এই ক্যালকুলেটরে বাড়িভাড়া = ২০১৫ স্কেলের নির্বাচিত বর্তমান মূল বেতনের ১৫%, চিকিৎসা ভাতা = ৫০০ টাকা এবং কর্তন = প্রতিটি পর্যায়ের নতুন মূল বেতনের ১০% ধরা হয়েছে।</div>
+<p class="hint">তথ্যসূত্র: <a href="https://mof.gov.bd/pages/notification-circulars" target="_blank" rel="noopener">অর্থ বিভাগের বিজ্ঞপ্তি ও প্রজ্ঞাপন</a> · <a href="https://mof.gov.bd/pages/static-pages/694032be35ce18e1c0561a3c" target="_blank" rel="noopener">জাতীয় বেতনস্কেল ২০১৫</a> · <a href="https://bdservicerules.info/wp-content/uploads/2026/11/Pay-Scale-gazette-2026.pdf" target="_blank" rel="noopener">চাকরি (বেতন ও ভাতাদি) আদেশ, ২০২৬ — গেজেটের কপি</a></p>
+</section>
+<footer><b>প্রস্তুতকারী: সাইফুল ইসলাম</b><br>প্রভাষক, পরিসংখ্যান<br>শিবালয় সদরউদ্দিন ডিগ্রি কলেজ, মানিকগঞ্জ<br><br><b>নোট:</b> ChatGPT ব্যবহার করে তৈরি করা হয়েছে। এটি সম্ভাব্য হিসাব; তাই প্রকৃত চূড়ান্ত বেতনের সাথে পার্থক্য থাকতে পারে।<br>চূড়ান্ত বেতন নির্ধারণে সরকারি নির্দেশনা যাচাই করুন।</footer>
+</main>
+<script>
+/* ২০১৫ সালের জাতীয় বেতনস্কেলের ধাপসমূহ (ব্যবহারকারীর দেওয়া তালিকা)। */
+const oldScales={
+1:[78000],2:[66000,68480,70500,73720,76490],3:[56500,58760,61120,63570,66120,68770,71530,74400],
+4:[50000,52000,54080,56250,58500,60840,63280,65820,68460,71200],
+5:[43000,44940,46970,49090,51300,53610,56030,58560,61200,63960,66840,69850],
+6:[35500,37280,39150,41110,43170,45330,47600,49980,52480,55110,57870,60770,63810,67010],
+7:[29000,30450,31980,33580,35260,37030,38890,40840,42890,45040,47300,49670,52160,54770,57510,60390,63410],
+8:[23000,24150,25360,26630,27970,29370,30840,32390,34010,35720,37510,39390,41360,43430,45610,47900,50100,52820,55470],
+9:[22000,23100,24260,25480,26760,28100,29510,30990,32540,34170,35880,37680,39570,41550,43630,45820,48120,50530,53060],
+10:[16000,16800,17640,18530,19460,20440,21470,22550,23680,24870,26120,27430,28810,30260,31780,33370,35040,36800,38640],
+11:[12500,13130,13790,14480,15210,15980,16780,17620,18510,19440,20420,21450,22530,23660,24850,26100,27480,28790,30200],
+12:[11300,11870,12470,13100,13760,14450,15180,15940,16740,17580,18460,19390,20360,21380,22450,23580,24760,26000,27300],
+13:[11000,11550,12100,12740,13380,14050,14760,15500,16280,17100,17960,18860,19810,20810,21860,22960,24110,25320,26590],
+14:[10200,10710,11225,11820,12420,13050,13710,14400,15120,15880,16680,17520,18400,19320,20290,21290,22300,23500,24680],
+15:[9700,10190,10700,11240,11810,12410,13040,13700,14390,15110,15870,16670,17510,18390,19310,20280,21300,22370,23490],
+16:[9300,9770,10260,10780,11320,11890,12490,13120,13780,14490,15200,15960,16760,17560,18480,19180,20370,21480,22290],
+17:[9000,9450,9930,10430,10960,11510,12090,12700,13340,14010,14720,15460,16240,17060,17920,18820,19770,20760,21800],
+18:[8800,9240,9710,10200,10710,11250,11820,12420,13050,13710,14400,15120,15880,16680,17520,18400,19320,20290,21310],
+19:[8500,8930,9380,9850,10350,10870,11420,12000,12600,13230,13900,14600,15330,16100,16910,17760,18650,19650,20550],
+20:[8250,8670,9110,9570,10050,10560,11090,11650,12240,12860,13510,14190,14900,15650,16440,17270,18140,19050,20010]
+};
+/* ২০২৬ সালের নতুন স্কেলের ধাপসমূহ (ব্যবহারকারীর দেওয়া তালিকা; সরকারি প্রজ্ঞাপন যাচাইসাপেক্ষ)। */
+const newScales={
+1:[156000],2:[132000,135700,139400,143200,147200,151200,155000],3:[113000,117000,121100,125300,129700,134300,139000,143800,148800],
+4:[100000,103500,107200,110900,114800,118800,123000,127300,131700,136300,140800],
+5:[86000,89500,93100,96800,100700,104700,108900,113200,117700,122500,127400,132800,137700],
+6:[71000,74600,78300,82200,86400,90700,95200,100000,104900,110200,115700,121200,127600,134000],
+7:[58000,60900,64000,67200,70500,74100,77700,81500,85500,90000,94500,99200,104200,109400,114900,120300,126800],
+8:[46000,48300,50800,53300,56000,58800,61700,64800,68000,71400,74900,78700,82700,86800,91100,95700,100500,105500,110800],
+9:[44000,46200,48600,51000,53500,56200,59000,62000,65100,68300,71700,75300,79100,83000,87200,91500,96000,100900,105900],
+10:[32000,33600,35300,37100,38900,40900,42900,45100,47300,49700,52200,54800,57500,60400,63400,66600,69900,73400,77000],
+11:[25000,26300,27600,29000,30400,32000,33600,35200,36800,38400,40400,42400,44900,47200,49500,52000,54600,57300,60500],
+12:[23000,25600,26800,28200,29600,31100,32600,34200,36000,37700,39600,41600,43700,45900,48200,50600,53100,55700,58700],
+13:[24000,25200,26500,27800,29200,30700,32200,33800,35500,37300,39100,41100,43200,45300,47600,49900,52400,55100,58000],
+14:[23500,24700,26000,27300,28600,30000,31500,33000,34800,36500,38300,40200,42300,44400,46600,48900,51300,53900,56800],
+15:[22800,24000,25300,26400,27800,29100,30600,32200,33700,35400,37200,39000,41000,43000,45200,47400,49800,52300,55200],
+16:[21900,23300,24200,25400,26700,28000,29400,30900,32400,34000,35700,37500,39400,41300,43400,45600,47900,50200,52900],
+17:[21400,22600,23600,24800,26100,27400,28700,30200,31700,33200,34900,36700,38500,40400,42400,44500,46800,49100,51500],
+18:[21000,22100,23200,24400,25600,26900,28200,29600,31100,32600,34000,36000,37800,39600,41600,43700,45900,48200,50900],
+19:[20500,21600,22700,23800,25000,26200,27500,28900,30300,31900,33400,35100,36800,38700,40600,42700,44800,47000,49600],
+20:[20000,21000,22100,23200,24400,25600,26900,28200,29600,31100,32600,34300,36000,37800,39600,41500,43700,45900,48400]
+};
+const $=id=>document.getElementById(id),money=n=>'৳'+Math.round(n).toLocaleString('en-US');
+function fillGrades(){for(let g=1;g<=20;g++){for(const id of ['oldGrade','newGrade']){const o=document.createElement('option');o.value=g;o.textContent='গ্রেড '+g;if(g===9)o.selected=true;$(id).appendChild(o)}}}
+function fillOldSteps(){const g=+$('oldGrade').value,sel=$('oldStep');sel.innerHTML='';oldScales[g].forEach((v,i)=>{const o=document.createElement('option');o.value=v;o.textContent=`ধাপ ${i+1} — ${money(v)}`;sel.appendChild(o)});sel.value=oldScales[g].includes(29510)?29510:oldScales[g][0];}
+function fillNewSteps(){const g=+$('newGrade').value,sel=$('newStep');sel.innerHTML='';newScales[g].forEach((v,i)=>{const o=document.createElement('option');o.value=v;o.textContent=`ধাপ ${i+1} — ${money(v)}`;sel.appendChild(o)});}
+function calculate(){
+ const gOld=+$('oldGrade').value,gNew=+$('newGrade').value,oldBasic=+$('oldStep').value;
+ const oldStart=oldScales[gOld][0],newStart=newScales[gNew][0];
+ if(!oldBasic){$('error').textContent='বর্তমান মূল বেতনের ধাপ নির্বাচন করুন।';$('error').style.display='block';return}
+ const target=newStart+(oldBasic-oldStart),steps=newScales[gNew],selected=steps.find(x=>x>=target);
+ if(selected===undefined){$('error').textContent='লক্ষ্য বেতনের সমান বা বেশি কোনো ধাপ নির্বাচিত গ্রেডে নেই। নতুন গ্রেড/তথ্য যাচাই করুন।';$('error').style.display='block';return}
+ $('error').style.display='none';
+ for(const id of ['result','phasePanel','detailPanel'])$(id).style.display='block';
+ $('oldBasic').textContent=money(oldBasic);$('target').textContent=money(target);$('selected').textContent=money(selected);$('rule').textContent=selected===target?'সমান ধাপ':'পরবর্তী উচ্চতর ধাপ';$('newStep').value=String(selected);
+ const diff=selected-oldBasic, rates=gNew<=9?[40,70,100]:[50,75,100];
+ const dates=['১ জুলাই ২০২৬ – ৩১ ডিসেম্বর ২০২৬','১ জানুয়ারি ২০২৭ – ৩০ জুন ২০২৭','১ জুলাই ২০২৭ থেকে'];
+ const titles=['প্রথম পর্যায়','দ্বিতীয় পর্যায়','তৃতীয় পর্যায়'];
+ const house=oldBasic*.15,medical=500;
+ const rows=rates.map((r,i)=>{const basic=oldBasic+diff*r/100;const deduction=basic*.10;const net=basic-deduction+house+medical;return {r,basic,deduction,house,medical,net,date:dates[i],title:titles[i]}});
+ $('phases').innerHTML=rows.map(x=>`<article class="phase"><h3>${x.title}</h3><div class="rate">${x.date} • বৃদ্ধির ${x.r}%</div><p>নতুন স্কেলের মূল বেতন</p><div class="money">${money(x.basic)}</div><p>১০% কর্তন: −${money(x.deduction)}</p><p>বাড়িভাড়া (২০১৫ মূল বেতনের ১৫%): +${money(x.house)}</p><p>মেডিকেল ভাতা: +${money(x.medical)}</p><div class="total">মাসিক মোট: ${money(x.net)}</div></article>`).join('');
+ const row=(label,key)=>`<tr><td>${label}</td>${rows.map(x=>`<td>${money(x[key])}</td>`).join('')}</tr>`;
+ $('detailRows').innerHTML=row('নতুন স্কেলের মূল বেতন','basic')+row('কর্তন (নতুন মূল বেতনের ১০%)','deduction')+`<tr><td>কর্তনের পর মূল বেতন</td>${rows.map(x=>`<td>${money(x.basic-x.deduction)}</td>`).join('')}</tr>`+row('বাড়িভাড়া (২০১৫ মূল বেতনের ১৫%)','house')+row('মেডিকেল ভাতা','medical')+`<tr><th>মাসিক মোট বেতন</th>${rows.map(x=>`<th>${money(x.net)}</th>`).join('')}</tr>`;
+ const why=selected===target?'লক্ষ্য বেতন ২০২৬ স্কেলের একটি ধাপের সঙ্গে হুবহু মিলে গেছে। তাই সেই ধাপ নির্বাচন করা হয়েছে।':'লক্ষ্য বেতন ২০২৬ স্কেলের কোনো ধাপের সঙ্গে হুবহু মেলেনি। তাই তার পরবর্তী উচ্চতর ধাপ নির্বাচন করা হয়েছে।';
+ $('explain').innerHTML=`<b>নির্বাচনের ব্যাখ্যা:</b> ২০১৫ স্কেলের গ্রেড ${gOld}-এর প্রারম্ভিক বেতন ${money(oldStart)}। বর্তমান বেতন ${money(oldBasic)} হওয়ায় পার্থক্য = ${money(oldBasic-oldStart)}। ২০২৬ স্কেলের গ্রেড ${gNew}-এর প্রারম্ভিক বেতন ${money(newStart)}। লক্ষ্য বেতন = ${money(newStart)} + ${money(oldBasic-oldStart)} = <b>${money(target)}</b>। ${why}<br><br><b>পূর্ণ নতুন স্কেলের মূল বেতন:</b> ${money(selected)}; বৃদ্ধি = ${money(diff)}।`;
+ $('finalNote').innerHTML=`<b>ভাতা ও কর্তনের নিয়ম:</b> বাড়িভাড়া = ২০১৫ স্কেলের বর্তমান মূল বেতন ${money(oldBasic)} × ১৫% = ${money(house)}। মেডিকেল ভাতা = ${money(medical)}। প্রতিটি পর্যায়ে কর্তন = ঐ পর্যায়ের নতুন স্কেলের মূল বেতন × ১০%।<br><b>মাসিক মোট বেতন:</b> নতুন স্কেলের পর্যায়ভিত্তিক মূল বেতন − ১০% কর্তন + বাড়িভাড়া + মেডিকেল ভাতা।`;
+}
+fillGrades();fillOldSteps();fillNewSteps();
+$('oldGrade').addEventListener('change',fillOldSteps);$('newGrade').addEventListener('change',fillNewSteps);
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{$('institution').value='কলেজ';$('oldGrade').value='9';$('newGrade').value='9';fillOldSteps();fillNewSteps();$('result').style.display='none';$('phasePanel').style.display='none';$('detailPanel').style.display='none';$('error').style.display='none'});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+let installPromptEvent;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPromptEvent=event;const b=$('installApp');if(b)b.hidden=false;});
+$('installApp').addEventListener('click',async()=>{if(!installPromptEvent)return;installPromptEvent.prompt();await installPromptEvent.userChoice;installPromptEvent=null;$('installApp').hidden=true;});
+</script>
+</body></html>
