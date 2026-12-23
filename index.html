@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b63">
-<meta name="description" content="এমপিও শিক্ষকদের তিন পর্যায়ের বেতন হিসাবের সহায়ক ক্যালকুলেটর">
+<meta name="description" content="এমপিও শিক্ষক-কর্মচারীদের চার পর্যায়ের বেতন ও বকেয়া হিসাবের ক্যালকুলেটর">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>এমপিও শিক্ষক-কর্মচারী বেতন ক্যালকুলেটর ২০২৬</title>
+<title>এমপিও বেতন হিসাব</title>
 <style>
 :root{--navy:#123b63;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--ink:#172b3d;--muted:#64748b;--green:#087f5b}
 *{box-sizing:border-box}
@@ -46,12 +46,20 @@ button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:700
 footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 @media(max-width:650px){.phases{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panel{padding:14px}}
 @media print{body{background:white}header{background:white;color:#123b63;padding:8px 0}header p{color:#334b60}main{max-width:none}.panel{box-shadow:none}.actions,.no-print{display:none!important}.result{display:block!important}}
+
+.arrears-cards{display:flex;flex-direction:column;gap:14px}
+.arrears-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.arrears-card h3{margin:0 0 8px;color:var(--navy)}
+.arrears-card .line{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid #edf1f5}
+.arrears-card .line:last-child{border-bottom:0}
+.arrears-card .line strong{text-align:right}
+@media(max-width:600px){.arrears-card .line{align-items:flex-start;flex-direction:column;gap:2px}.arrears-card .line strong{text-align:left}}
 </style>
 </head>
 <body>
 <header><div class="head">
-<h1>এমপিও শিক্ষক/কর্মকর্তা/কর্মচারী বেতন ক্যালকুলেটর — ২০২৬</h1>
-<p>জাতীয় বেতনস্কেল ২০১৫ ও ২০২৬-এর ধাপ ব্যবহার করে তিন পর্যায়ের মূল বেতন হিসাব</p>
+<h1>এমপিও বেতন হিসাব</h1>
+<p>জাতীয় বেতনস্কেল ২০১৫ ও ২০২৬-এর ধাপ ব্যবহার করে চার পর্যায়ের মূল বেতন ও বকেয়া হিসাব — ২০২৬</p>
 <div style="margin-top:12px;font-size:14px;line-height:1.65"><b>প্রস্তুতকারী: সাইফুল ইসলাম</b><br>প্রভাষক, পরিসংখ্যান<br>শিবালয় সদরউদ্দিন ডিগ্রি কলেজ, মানিকগঞ্জ</div>
 <button id="installApp" class="secondary" hidden style="margin-top:12px">অ্যাপ ইনস্টল করুন</button>
 </div></header>
@@ -75,21 +83,25 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <div class="metric"><span>নির্বাচনের ধরন</span><strong id="rule">—</strong></div>
 </div><div class="explain" id="explain"></div>
 </section>
-<section class="panel result" id="phasePanel"><h2>৩. তিন পর্যায়ে মাসিক বেতন ও ভাতার হিসাব</h2><div class="phases" id="phases"></div></section>
-<section class="panel result" id="arrearsPanel">
-<h2>৪. ১ জুলাই ২০২৬ থেকে বকেয়া হিসাব</h2>
-<div class="table-wrap"><table class="detail-table"><thead id="arrearsHead"></thead><tbody id="arrearsRows"></tbody></table></div>
-<div class="explain" id="arrearsSummary"></div>
-</section>
+<section class="panel result" id="phasePanel"><h2>৩. চার পর্যায়ে মাসিক বেতন ও ভাতার হিসাব</h2><div class="phases" id="phases"></div></section>
 <section class="panel result" id="detailPanel">
-<h2>৫. পর্যায়ভিত্তিক বেতন বিবরণ</h2>
-<div class="table-wrap"><table class="detail-table"><thead><tr><th>বিবরণ</th><th>প্রথম পর্যায়</th><th>দ্বিতীয় পর্যায়</th><th>তৃতীয় পর্যায়</th></tr></thead><tbody id="detailRows"></tbody></table></div>
+<h2>৪. পর্যায়ভিত্তিক বেতন বিবরণী</h2>
+<div class="table-wrap"><table class="detail-table"><thead><tr><th>বিবরণ</th><th>প্রথম পর্যায়</th><th>দ্বিতীয় পর্যায়</th><th>তৃতীয় পর্যায়</th><th>চতুর্থ পর্যায়</th></tr></thead><tbody id="detailRows"></tbody></table></div>
 <div class="explain" id="finalNote"></div>
+</section>
+<section class="panel result" id="arrearsPanel">
+<h2>৫. বকেয়া হিসাব</h2>
+<div class="no-print" style="display:flex;flex-direction:column;gap:12px;margin-bottom:12px">
+<div class="field"><label for="arrearsMonths">বকেয়ার মাস নির্বাচন করুন (১–১২)</label><input id="arrearsMonths" type="number" min="1" max="12" step="1" value="12" inputmode="numeric"><div class="hint">১ জুলাই ২০২৬ থেকে ধারাবাহিকভাবে মাস গণনা হবে। মাসের সংখ্যা লিখে নিচের Submit বাটনে চাপ দিন।</div></div>
+<div class="field"><button class="primary" id="submitArrears" type="button">মাস সংখ্যা Submit করুন</button></div>
+</div>
+<div id="arrearsCards" class="arrears-cards"></div>
+<div class="explain" id="arrearsSummary"></div>
 </section>
 <section class="panel">
 <h2>হিসাবের নিয়ম ও গুরুত্বপূর্ণ তথ্য</h2>
 <p class="hint">প্রথমে ২০১৫ স্কেলের নির্বাচিত গ্রেডের প্রারম্ভিক ধাপ থেকে বর্তমান মূল বেতনের পার্থক্য বের করা হয়। সেই পার্থক্য ২০২৬ স্কেলের নির্বাচিত গ্রেডের প্রারম্ভিক ধাপে যোগ করে লক্ষ্য বেতন পাওয়া যায়। লক্ষ্য অঙ্কটি ২০২৬ স্কেলের কোনো ধাপের সমান হলে সেই ধাপ, না হলে পরবর্তী উচ্চতর ধাপ নির্বাচন করা হয়।</p>
-<div class="warn"><b>এমপিও সংক্রান্ত সতর্কতা:</b> ২০২৬ সালের সরকারি চাকরি (বেতন ও ভাতাদি) আদেশে সরকারি কর্মচারীদের জন্য তিন পর্যায়ের হার ও বেতন নির্ধারণের নিয়ম রয়েছে। এমপিওভুক্ত শিক্ষক-কর্মচারীদের ক্ষেত্রে পৃথক শিক্ষা মন্ত্রণালয় বা এমপিও নির্দেশনা নিশ্চিত না করে ফলাফলকে চূড়ান্ত প্রাপ্য বেতন মনে করবেন না। এই ক্যালকুলেটরে বাড়িভাড়া = মূল বেতনের ১৫% অথবা ন্যূনতম ২,০০০ টাকা—যেটি বেশি; চিকিৎসা ভাতা = ৫০০ টাকা। বকেয়া হিসাবে ২০১৫ স্কেলে ১০% ইনসেনটিভ যোগ এবং ১০% কর্তন, নতুন স্কেলে ১০% কর্তন ধরা হয়েছে।</div>
+<div class="warn"><b>এমপিও সংক্রান্ত সতর্কতা:</b> ২০২৬ সালের সরকারি চাকরি (বেতন ও ভাতাদি) আদেশে সরকারি কর্মচারীদের জন্য চার পর্যায়ের হার ও বেতন নির্ধারণের নিয়ম রয়েছে। এমপিওভুক্ত শিক্ষক-কর্মচারীদের ক্ষেত্রে পৃথক শিক্ষা মন্ত্রণালয় বা এমপিও নির্দেশনা নিশ্চিত না করে ফলাফলকে চূড়ান্ত প্রাপ্য বেতন মনে করবেন না। এই ক্যালকুলেটরে বাড়িভাড়া = মূল বেতনের ১৫% ; চিকিৎসা ভাতা = ৫০০ টাকা। বকেয়া হিসাবে ২০১৫ স্কেলে ১০% ইনসেনটিভ যোগ এবং ১০% কর্তন, নতুন স্কেলে ১০% কর্তন ধরা হয়েছে।</div>
 <p class="hint">তথ্যসূত্র: <a href="https://mof.gov.bd/pages/notification-circulars" target="_blank" rel="noopener">অর্থ বিভাগের বিজ্ঞপ্তি ও প্রজ্ঞাপন</a> · <a href="https://mof.gov.bd/pages/static-pages/694032be35ce18e1c0561a3c" target="_blank" rel="noopener">জাতীয় বেতনস্কেল ২০১৫</a> · <a href="https://bdservicerules.info/wp-content/uploads/2026/11/Pay-Scale-gazette-2026.pdf" target="_blank" rel="noopener">চাকরি (বেতন ও ভাতাদি) আদেশ, ২০২৬ — গেজেটের কপি</a></p>
 </section>
 <footer><b>প্রস্তুতকারী: সাইফুল ইসলাম</b><br>প্রভাষক, পরিসংখ্যান<br>শিবালয় সদরউদ্দিন ডিগ্রি কলেজ, মানিকগঞ্জ<br><br><b>নোট:</b> ChatGPT ব্যবহার করে তৈরি করা হয়েছে। এটি সম্ভাব্য হিসাব; তাই প্রকৃত চূড়ান্ত বেতনের সাথে পার্থক্য থাকতে পারে।<br>চূড়ান্ত বেতন নির্ধারণে সরকারি নির্দেশনা যাচাই করুন।</footer>
@@ -150,76 +162,92 @@ function fillOldSteps(){
 }
 function calculate(){
  const g=+$('oldGrade').value,oldBasic=+$('oldStep').value;
+ const monthInput=$('arrearsMonths');
+ let arrearsMonths=Number(monthInput.value);
+ if(!Number.isInteger(arrearsMonths)||arrearsMonths<1||arrearsMonths>12){
+  $('error').textContent='বকেয়ার মাস ১ থেকে ১২-এর মধ্যে পূর্ণসংখ্যা হতে হবে।';$('error').style.display='block';return;
+ }
  const oldStart=oldScales[g][0],newStart=newScales[g][0];
  if(!oldBasic){$('error').textContent='এমপিও সীট দেখে বর্তমান মূল বেতনের ধাপ নির্বাচন করুন।';$('error').style.display='block';return;}
  const target=newStart+(oldBasic-oldStart),steps=newScales[g];
  const selected=steps.find(x=>x>=target);
  if(selected===undefined){$('error').textContent='লক্ষ্য বেতনের সমান বা বেশি কোনো ধাপ নির্বাচিত গ্রেডে নেই।';$('error').style.display='block';return;}
- const selectedIndex=steps.indexOf(selected),thirdBasic=steps[selectedIndex+1];
- if(thirdBasic===undefined){$('error').textContent='নির্ধারিত ধাপের পরবর্তী ধাপ তালিকায় নেই। বেতন স্কেল যাচাই করুন।';$('error').style.display='block';return;}
+ const selectedIndex=steps.indexOf(selected),thirdBasic=steps[selectedIndex+1]??selected;
  $('error').style.display='none';
  for(const id of ['result','phasePanel','detailPanel','arrearsPanel'])$(id).style.display='block';
  $('oldBasic').textContent=money(oldBasic);$('target').textContent=money(target);
  $('selected').textContent=money(selected);$('rule').textContent=selected===target?'সমান ধাপ':'পরবর্তী উচ্চতর ধাপ';
  const diff=selected-oldBasic,rates=g<=9?[40,70]:[50,75];
- const dates=['১ জুলাই ২০২৬ – ৩১ ডিসেম্বর ২০২৬','১ জানুয়ারি ২০২৭ – ৩০ জুন ২০২৭','১ জুলাই ২০২৭ – ৩১ ডিসেম্বর ২০২৭'];
- const titles=['প্রথম পর্যায়','দ্বিতীয় পর্যায়','তৃতীয় পর্যায়'];
- const medical=500,round=n=>Math.round(n),houseFor=b=>Math.max(2000,round(b*.15));
+ const dates=['১ জুলাই ২০২৬ – ৩১ ডিসেম্বর ২০২৬','১ জানুয়ারি ২০২৭ – ৩০ জুন ২০২৭','১ জুলাই ২০২৭ – ৩১ ডিসেম্বর ২০২৭','১ জানুয়ারি ২০২৮ থেকে'];
+ const titles=['প্রথম পর্যায়','দ্বিতীয় পর্যায়','তৃতীয় পর্যায়','চতুর্থ পর্যায়'];
+ const medical=500,round=n=>Math.round(n),houseFor=b=>round(b*.15);
  const phaseBasics=[
   round(oldBasic+diff*rates[0]/100),
   round(oldBasic+diff*rates[1]/100),
+  thirdBasic,
   thirdBasic
  ];
+ const rentBases=[oldBasic,oldBasic,oldBasic,thirdBasic];
  const rows=phaseBasics.map((basic,i)=>{
-  const deduction=round(basic*.10);
-  const house=i<2?houseFor(oldBasic):houseFor(oldBasic);
+  const deduction=round(basic*.10),house=houseFor(rentBases[i]);
   const net=basic-deduction+house+medical;
-  return {r:[rates[0],rates[1],100][i],basic,deduction,house,medical,net,date:dates[i],title:titles[i]};
+  return {r:[rates[0],rates[1],100,100][i],basic,deduction,house,medical,net,date:dates[i],title:titles[i]};
  });
- $('phases').innerHTML=rows.map((x,i)=>`<article class="phase"><h3>${x.title}</h3><div class="rate">${x.date}${i===2?' • নির্ধারিত ধাপের পরবর্তী ধাপ':` • বৃদ্ধির ${x.r}%`}</div><p>নতুন স্কেলের মূল বেতন</p><div class="money">${money(x.basic)}</div><p>১০% কর্তন: −${money(x.deduction)}</p><p>বাড়িভাড়া (২০১৫ মূল বেতনের ১৫% অথবা ন্যূনতম ২,০০০ টাকা): +${money(x.house)}</p><p>চিকিৎসা ভাতা: +${money(x.medical)}</p><div class="total">মাসিক মোট: ${money(x.net)}</div></article>`).join('');
+ $('phases').innerHTML=rows.map((x,i)=>`<article class="phase"><h3>${x.title}</h3><div class="rate">${x.date}${i===0||i===1?` • বৃদ্ধির ${x.r}%`:(i===2?' • নির্বাচিত ধাপের পরবর্তী ধাপ':' • তৃতীয় পর্যায়ের সমান মূল বেতন')}</div><p>নতুন স্কেলের মূল বেতন</p><div class="money">${money(x.basic)}</div><p>১০% কর্তন: −${money(x.deduction)}</p><p>বাড়িভাড়া (প্রযোজ্য মূল বেতনের ১৫%): +${money(x.house)}</p><p>চিকিৎসা ভাতা: +${money(x.medical)}</p><div class="total">মাসিক মোট: ${money(x.net)}</div></article>`).join('');
  const row=(label,key)=>`<tr><td>${label}</td>${rows.map(x=>`<td>${money(x[key])}</td>`).join('')}</tr>`;
  $('detailRows').innerHTML=row('নতুন স্কেলের মূল বেতন','basic')+row('কর্তন (নতুন মূল বেতনের ১০%)','deduction')+`<tr><td>কর্তনের পর মূল বেতন</td>${rows.map(x=>`<td>${money(x.basic-x.deduction)}</td>`).join('')}</tr>`+row('বাড়িভাড়া','house')+row('চিকিৎসা ভাতা','medical')+`<tr><th>মাসিক মোট বেতন</th>${rows.map(x=>`<th>${money(x.net)}</th>`).join('')}</tr>`;
- $('explain').innerHTML=`<b>নির্বাচনের ব্যাখ্যা:</b> ২০১৫ স্কেলের গ্রেড ${g}-এর প্রারম্ভিক বেতন ${money(oldStart)}। বর্তমান বেতন ${money(oldBasic)} হওয়ায় পার্থক্য = ${money(oldBasic-oldStart)}। ২০২৬ স্কেলের একই গ্রেডের প্রারম্ভিক বেতন ${money(newStart)}। লক্ষ্য বেতন = ${money(newStart)} + ${money(oldBasic-oldStart)} = <b>${money(target)}</b>। ${selected===target?'লক্ষ্য বেতন নতুন স্কেলের একটি ধাপের সঙ্গে মিলে গেছে।':'লক্ষ্য বেতন নতুন স্কেলের ধাপের সঙ্গে মেলেনি; পরবর্তী উচ্চতর ধাপ নেওয়া হয়েছে।'}<br><br><b>নির্ধারিত ধাপ:</b> ${money(selected)}। <b>তৃতীয় পর্যায়ের বেতন:</b> ${money(selected)} এর পরবর্তী ধাপ ${money(thirdBasic)} নির্ধারণ করা হয়েছে।`;
- $('finalNote').innerHTML=`<b>ভাতা ও কর্তনের নিয়ম:</b> বাড়িভাড়া = ২০১৫ সালের বর্তমান মূল বেতনের ১৫% অথবা ন্যূনতম ২,০০০ টাকা—যেটি বেশি। চিকিৎসা ভাতা = ৫০০ টাকা। প্রতিটি নতুন পর্যায়ে কর্তন = সংশ্লিষ্ট নতুন মূল বেতনের ১০%।<br><b>তৃতীয় পর্যায়ের ধাপ নির্ধারণ:</b> ${money(selected)} টাকার পরবর্তী ধাপ ${money(thirdBasic)}।`;
- // বকেয়া: জুলাই ২০২৬ থেকে বর্তমান মাস পর্যন্ত, পর্যায় অনুযায়ী মাস গণনা।
- const now=new Date(),currentYear=now.getFullYear(),currentMonth=now.getMonth()+1;
- const monthsBetween=(sy,sm,ey,em)=>Math.max(0,(ey-sy)*12+(em-sm)+1);
- const totalMonths=monthsBetween(2026,7,currentYear,currentMonth);
+ $('explain').innerHTML=`<b>নির্বাচনের ব্যাখ্যা:</b> ২০১৫ স্কেলের গ্রেড ${g}-এর প্রারম্ভিক বেতন ${money(oldStart)}। বর্তমান বেতন ${money(oldBasic)} হওয়ায় পার্থক্য = ${money(oldBasic-oldStart)}। ২০২৬ স্কেলের একই গ্রেডের প্রারম্ভিক বেতন ${money(newStart)}। লক্ষ্য বেতন = ${money(newStart)} + ${money(oldBasic-oldStart)} = <b>${money(target)}</b>। ${selected===target?'লক্ষ্য বেতন নতুন স্কেলের একটি ধাপের সঙ্গে মিলে গেছে।':'লক্ষ্য বেতন নতুন স্কেলের ধাপের সঙ্গে মেলেনি; পরবর্তী উচ্চতর ধাপ নেওয়া হয়েছে।'}<br><br><b>নির্ধারিত ধাপ:</b> ${money(selected)}। <b>তৃতীয় ও চতুর্থ পর্যায়ের মূল বেতন:</b> ${money(thirdBasic)}।`;
+ $('finalNote').innerHTML=`<b>ভাতা ও কর্তনের নিয়ম:</b> বাড়িভাড়া = প্রথম তিন পর্যায়ে ২০১৫ সালের বর্তমান মূল বেতনের ১৫% ; চতুর্থ পর্যায়ে তৃতীয় পর্যায়ের মূল বেতনের ভিত্তিতে। চিকিৎসা ভাতা = ৫০০ টাকা। প্রতিটি পর্যায়ে কর্তন = সংশ্লিষ্ট নতুন মূল বেতনের ১০%।<br><b>চতুর্থ পর্যায়:</b> ১ জানুয়ারি ২০২৮ থেকে কার্যকর; মূল বেতন তৃতীয় পর্যায়ের সমান।`;
+ // বকেয়া ১ জুলাই ২০২৬ থেকে ইনপুটকৃত মাস পর্যন্ত। বর্তমান প্রাপ্য নির্ণয়ে নির্বাচিত ধাপের পরবর্তী ধাপ (শেষ ধাপ হলে শেষ ধাপ) ব্যবহার হবে।
+ // বর্তমান প্রাপ্য = পরবর্তী ধাপের বেসিক -১০% কর্তন +১০% ইনসেনটিভ +১৫% বাড়িভাড়া +৫০০ টাকা চিকিৎসা।
+ // প্রতিটি পর্যায়ের বকেয়া = ঐ পর্যায়ের মোট প্রাপ্য - বর্তমান প্রাপ্য।
+ const oldStepIndex=oldScales[g].indexOf(oldBasic);
+ // পরবর্তী ধাপ ব্যবহার হবে; নির্বাচিত ধাপ স্কেলের শেষ ধাপ হলে সেটিই অপরিবর্তিত থাকবে।
+ const currentStepIndex=Math.min(oldStepIndex+1,oldScales[g].length-1);
+ const currentBasic=oldScales[g][currentStepIndex];
+ const currentStepLabel=currentStepIndex===oldStepIndex?`একই শেষ ধাপ (ধাপ ${oldStepIndex+1})`:`পরবর্তী ধাপ (ধাপ ${currentStepIndex+1})`;
+ const currentDeduction=round(currentBasic*.10),currentIncentive=round(currentBasic*.10);
+ const currentHouse=houseFor(currentBasic);
+ const currentNet=currentBasic-currentDeduction+currentIncentive+currentHouse+medical;
  const periods=[
-  {label:'প্রথম পর্যায়',basic:phaseBasics[0],start:[2026,7],end:[2026,12],rentBase:oldBasic},
-  {label:'দ্বিতীয় পর্যায়',basic:phaseBasics[1],start:[2027,1],end:[2027,6],rentBase:oldBasic},
-  {label:'তৃতীয় পর্যায় (জুলাই–ডিসেম্বর ২০২৭)',basic:phaseBasics[2],start:[2027,7],end:[2027,12],rentBase:oldBasic},
-  {label:'তৃতীয় পর্যায় (জানুয়ারি ২০২৮ থেকে)',basic:phaseBasics[2],start:[2028,1],end:[9999,12],rentBase:thirdBasic}
+  {label:'প্রথম পর্যায়',start:0,length:6,basic:phaseBasics[0]},
+  {label:'দ্বিতীয় পর্যায়',start:6,length:6,basic:phaseBasics[1]},
+  {label:'তৃতীয় পর্যায়',start:12,length:6,basic:phaseBasics[2]},
+  {label:'চতুর্থ পর্যায়',start:18,length:Infinity,basic:phaseBasics[3]}
  ];
- const oldIncentive=round(oldBasic*.10),oldDeduction=round(oldBasic*.10);
- const arrears=periods.map((p,i)=>{
-  const startAbs=p.start[0]*12+p.start[1],endAbs=Math.min(p.end[0]*12+p.end[1],currentYear*12+currentMonth);
-  const count=Math.max(0,endAbs-startAbs+1);
-  const deduction=round(p.basic*.10);
-  // ২০২৮ সালের জানুয়ারি থেকে বাড়িভাড়া তৃতীয় পর্যায়ের মূল বেতনের ভিত্তিতে হবে।
-  const house=houseFor(p.rentBase);
-  const oldNetForPeriod=oldBasic+oldIncentive-oldDeduction+house+medical;
-  const newNet=p.basic-deduction+house+medical;
-  const monthly=newNet-oldNetForPeriod;
-  return {label:p.label,count,basic:p.basic,deduction,house,newNet,oldNet:oldNetForPeriod,monthly,total:monthly*count};
+ const arrears=periods.map(p=>{
+  const count=Math.max(0,Math.min(arrearsMonths-p.start,p.length));
+  const basic=p.basic,deduction=round(basic*.10),house=houseFor(p.start<18?oldBasic:thirdBasic);
+  const phaseNet=basic-deduction+house+medical;
+  const monthly=phaseNet-currentNet;
+  return {label:p.label,count,basic,deduction,house,phaseNet,currentNet,monthly,total:monthly*count};
  });
- const arrearsRow=(label,key)=>`<tr><td>${label}</td>${arrears.map(x=>`<td>${money(x[key])}</td>`).join('')}</tr>`;
- $('arrearsHead').innerHTML=`<tr><th>বিবরণ</th>${arrears.map(x=>`<th>${x.label}</th>`).join('')}</tr>`;
- $('arrearsRows').innerHTML=arrearsRow('নতুন স্কেলের মূল বেতন','basic')+
-  arrearsRow('নতুন স্কেলের ১০% কর্তন','deduction')+
-  arrearsRow('বাড়িভাড়া','house')+
-  arrearsRow('নতুন স্কেলের মোট প্রাপ্য','newNet')+
-  arrearsRow('২০১৫ স্কেলের মূল বেতন + ১০% ইনসেনটিভ − ১০% কর্তন + ভাতা','oldNet')+
-  arrearsRow('মাসিক বকেয়া','monthly')+
-  `<tr><th>বকেয়ার মাস</th>${arrears.map(x=>`<th>${x.count}</th>`).join('')}</tr>`+
-  `<tr><th>পর্যায়ভিত্তিক বকেয়া</th>${arrears.map(x=>`<th>${money(x.total)}</th>`).join('')}</tr>`;
+ const moneyLine=(label,value)=>`<div class="line"><span>${label}</span><strong>${money(value)}</strong></div>`;
+ $('arrearsCards').innerHTML=arrears.filter(x=>x.count>0).map(x=>`
+  <article class="arrears-card">
+   <h3>${x.label} — ${x.count} মাস</h3>
+   ${moneyLine('পর্যায়ভিত্তিক মূল বেতন',x.basic)}
+   ${moneyLine('১০% কর্তন',-x.deduction)}
+   ${moneyLine('১৫% বাড়িভাড়া (২০২৬ ইনপুট মূল বেতনের ভিত্তিতে)',x.house)}
+   ${moneyLine('চিকিৎসা ভাতা',medical)}
+   ${moneyLine('পর্যায়ভিত্তিক মোট প্রাপ্য',x.phaseNet)}
+   ${moneyLine('বর্তমান প্রাপ্য',x.currentNet)}
+   ${moneyLine('মাসিক বকেয়া',x.monthly)}
+   ${moneyLine('এই পর্যায়ের মোট বকেয়া',x.total)}
+  </article>`).join('');
  const totalArrears=arrears.reduce((sum,x)=>sum+x.total,0);
- $('arrearsSummary').innerHTML=`<b>বকেয়ার সময়কাল:</b> ১ জুলাই ২০২৬ থেকে ${currentMonth}/${currentYear} পর্যন্ত (${totalMonths} মাস)।<br><b>২০১৫ স্কেলের হিসাব:</b> মূল বেতন ${money(oldBasic)} + ১০% ইনসেনটিভ ${money(oldIncentive)} − ১০% কর্তন ${money(oldDeduction)} + প্রযোজ্য বাড়িভাড়া + চিকিৎসা ভাতা ${money(medical)}।<br><b>মোট বকেয়া:</b> <span style="font-size:22px;font-weight:800;color:var(--green)">${money(totalArrears)}</span><br><span class="hint">বাড়িভাড়া ১৫% অথবা ন্যূনতম ২,০০০ টাকা—যেটি বেশি। মাসিক অঙ্ক নিকটতম পূর্ণ টাকায় গণনা করা হয়েছে।</span>`;
+ $('arrearsSummary').innerHTML=`<b>বকেয়ার সময়কাল:</b> ১ জুলাই ২০২৬ থেকে ধারাবাহিক ${arrearsMonths} মাস।<br><b>বর্তমান প্রাপ্য হিসাব:</b> ${currentStepLabel}-এর মূল বেতন ${money(currentBasic)} + ১৫% বাড়িভাড়া ${money(currentHouse)} + ১০% ইনসেনটিভ ${money(currentIncentive)} − ১০% কর্তন ${money(currentDeduction)} + চিকিৎসা ভাতা ${money(medical)} = <b>${money(currentNet)}</b>।<br><b>বকেয়ার সূত্র:</b> প্রতিটি পর্যায়ের মোট প্রাপ্য − বর্তমান প্রাপ্য (${money(currentNet)}) = মাসিক বকেয়া।<br><b>সর্বমোট বকেয়া:</b> <span style="font-size:22px;font-weight:800;color:var(--green)">${money(totalArrears)}</span><br><span class="hint">প্রথম তিন পর্যায়ের বকেয়া বাড়িভাড়া ২০২৬ সালের ইনপুট করা মূল বেতনের ১৫% (ন্যূনতম ২,০০০ টাকা); চতুর্থ পর্যায়ে তৃতীয় পর্যায়ের মূল বেতনের ভিত্তিতে। মাসিক অঙ্ক নিকটতম পূর্ণ টাকায় গণনা করা হয়েছে।</span>`;
 }
 fillGrades();fillOldSteps();
-$('oldGrade').addEventListener('change',fillOldSteps);
+$('oldGrade').addEventListener('change',()=>{fillOldSteps();if($('result').style.display==='block')calculate();});
+$('oldStep').addEventListener('change',()=>{if($('result').style.display==='block')calculate();});
+$('submitArrears').addEventListener('click',()=>{if($('result').style.display==='block')calculate();});
 $('calculate').addEventListener('click',calculate);
-$('reset').addEventListener('click',()=>{$('institution').value='কলেজ';$('oldGrade').value='9';fillOldSteps();$('result').style.display='none';$('phasePanel').style.display='none';$('detailPanel').style.display='none';$('error').style.display='none'});
+$('reset').addEventListener('click',()=>{
+ $('institution').value='কলেজ';$('oldGrade').value='9';fillOldSteps();$('arrearsMonths').value='12';
+ for(const id of ['result','phasePanel','detailPanel','arrearsPanel'])$(id).style.display='none';
+ $('error').style.display='none';
+});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 let installPromptEvent;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPromptEvent=event;const b=$('installApp');if(b)b.hidden=false;});
