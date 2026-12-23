@@ -69,7 +69,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
 <div class="grid">
 <div class="field"><label for="institution">প্রতিষ্ঠানের ধরন</label><select id="institution"><option>স্কুল</option><option selected>কলেজ</option><option>মাদ্রাসা</option></select></div>
 <div class="field"><label for="oldGrade">বর্তমান গ্রেড — জাতীয় বেতনস্কেল ২০১৫</label><select id="oldGrade"></select></div>
-<div class="field"><label for="oldStep">বর্তমান মূল বেতন / ধাপ (টাকা) (জাতীয় বেতন স্কেল ২০১৫ এর আলোকে জুন ২০২৬ এ প্রাপ্ত বেসিক অনুযায়ী)</label><select id="oldStep"></select><div class="hint">এমপিও সীট দেখে বর্তমান মূল বেতন ও ধাপ নিশ্চিত হয়ে নির্বাচন করুন।</div></div>
+<div class="field"><label for="oldStep">বর্তমান মূল বেতন / ধাপ (টাকা) (জাতীয় বেতন স্কেল ২০১৫ অনুযায়ী জুন'২০২৬ এ প্রাপ্ত বেসিক)</label><select id="oldStep"></select><div class="hint">এমপিও সীট দেখে বর্তমান মূল বেতন ও ধাপ নিশ্চিত হয়ে নির্বাচন করুন।</div></div>
 </div>
 <div class="actions no-print"><button class="primary" id="calculate">বেতন হিসাব করুন</button><button class="secondary" id="reset">রিসেট</button><button class="secondary" onclick="window.print()">প্রিন্ট / PDF</button></div>
 <div class="error" id="error"></div>
@@ -223,20 +223,18 @@ function calculate(){
   return {label:p.label,count,basic,deduction,house,phaseNet,currentNet,monthly,total:monthly*count};
  });
  const moneyLine=(label,value)=>`<div class="line"><span>${label}</span><strong>${money(value)}</strong></div>`;
- $('arrearsCards').innerHTML=arrears.filter(x=>x.count>0).map(x=>`
+ $('arrearsCards').innerHTML=`<article class="arrears-card">
+  <h3>বর্তমান মাসিক প্রাপ্য</h3>
+  ${moneyLine('পরবর্তী ধাপের মূল বেতন',currentBasic)}
+  ${moneyLine('বর্তমান মাসিক মোট প্রাপ্য',currentNet)}
+ </article>`+arrears.filter(x=>x.count>0).map(x=>`
   <article class="arrears-card">
    <h3>${x.label} — ${x.count} মাস</h3>
-   ${moneyLine('পর্যায়ভিত্তিক মূল বেতন',x.basic)}
-   ${moneyLine('১০% কর্তন',-x.deduction)}
-   ${moneyLine('১৫% বাড়িভাড়া (২০২৬ ইনপুট মূল বেতনের ভিত্তিতে)',x.house)}
-   ${moneyLine('চিকিৎসা ভাতা',medical)}
-   ${moneyLine('পর্যায়ভিত্তিক মোট প্রাপ্য',x.phaseNet)}
-   ${moneyLine('বর্তমান প্রাপ্য',x.currentNet)}
    ${moneyLine('মাসিক বকেয়া',x.monthly)}
    ${moneyLine('এই পর্যায়ের মোট বকেয়া',x.total)}
   </article>`).join('');
  const totalArrears=arrears.reduce((sum,x)=>sum+x.total,0);
- $('arrearsSummary').innerHTML=`<b>বকেয়ার সময়কাল:</b> ১ জুলাই ২০২৬ থেকে ধারাবাহিক ${arrearsMonths} মাস।<br><b>বর্তমান প্রাপ্য হিসাব:</b> ${currentStepLabel}-এর মূল বেতন ${money(currentBasic)} + ১৫% বাড়িভাড়া ${money(currentHouse)} + ১০% ইনসেনটিভ ${money(currentIncentive)} − ১০% কর্তন ${money(currentDeduction)} + চিকিৎসা ভাতা ${money(medical)} = <b>${money(currentNet)}</b>।<br><b>বকেয়ার সূত্র:</b> প্রতিটি পর্যায়ের মোট প্রাপ্য − বর্তমান প্রাপ্য (${money(currentNet)}) = মাসিক বকেয়া।<br><b>সর্বমোট বকেয়া:</b> <span style="font-size:22px;font-weight:800;color:var(--green)">${money(totalArrears)}</span><br><span class="hint">প্রথম তিন পর্যায়ের বকেয়া বাড়িভাড়া ২০২৬ সালের ইনপুট করা মূল বেতনের ১৫% (ন্যূনতম ২,০০০ টাকা); চতুর্থ পর্যায়ে তৃতীয় পর্যায়ের মূল বেতনের ভিত্তিতে। মাসিক অঙ্ক নিকটতম পূর্ণ টাকায় গণনা করা হয়েছে।</span>`;
+ $('arrearsSummary').innerHTML=`<b>বকেয়ার সময়কাল:</b> ১ জুলাই ২০২৬ থেকে ধারাবাহিক ${arrearsMonths} মাস।<br><b>সর্বমোট বকেয়া:</b> <span style="font-size:22px;font-weight:800;color:var(--green)">${money(totalArrears)}</span>`;
 }
 fillGrades();fillOldSteps();
 $('oldGrade').addEventListener('change',()=>{fillOldSteps();if($('result').style.display==='block')calculate();});
